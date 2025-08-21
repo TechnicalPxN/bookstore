@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPI Payment - Book Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">Book Store <i class="fas fa-book"></i></a>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="book.html">Books</a>
+      <a href="developer.html">Developer</a>
+    </nav>
+  </header>
+  <br><br><br><br>
+
+  <!-- PAYMENT SECTION -->
+   <center>
+  <section class="about" id="payment">
+    <h1 class="heading">Confirm <span>Payment</span></h1>
+    <hr>
+    
+    <div class="row">
+      <div class="content">
+        <h3 class="title">Selected Book: <span id="bookName"></span></h3>
+        <p>Price: ₹<span id="bookPrice"></span></p>
+
+        <h3>Pay Using UPI</h3>
+        <p>Scan the QR code below or click the button to open UPI app.</p>
+
+        <!-- QR CODE IMAGE (replace with your real UPI QR) -->
+        <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnY4YzRhYWhxbzFibDBkOXltdWduNHJ5ZXp0aGZhenduZGY5d2tzZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/taVCVuunNzQjBKTrYn/giphy.gif" alt="UPI QR" width="250">
+
+        <br><br>
+        <!-- Dynamic UPI Payment Link -->
+        <div id="utrBox">
+          <h3>Enter UTR / Transaction ID</h3>
+          <input type="text" id="utrInput" placeholder="Enter UTR Number" class="box">
+          <button onclick="submitUTR()" class="btn">Submit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </center>
+
+  <!-- FOOTER -->
+  <section class="footer">
+    <div class="credit">Created by <span>Bhagwat S. Nagare</span> | All rights reserved</div>
+  </section>
+
+  <script>
+    // Get book details from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const book = urlParams.get('book');
+    const price = urlParams.get('price');
+
+    document.getElementById("bookName").textContent = book || "Unknown";
+    document.getElementById("bookPrice").textContent = price || "0";
+
+    // Replace with your UPI ID
+    const upiID = "yourupiid@upi";
+    const upiLink = `upi://pay?pa=${upiID}&pn=Book+Store&am=${price}&cu=INR&tn=Payment+for+${book}`;
+    
+    document.getElementById("upiLink").href = upiLink;
+  </script>
+</body>
+</html>
